@@ -1,0 +1,146 @@
+﻿<view class="page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <text class="nav-title">多币种换算</text>
+    <view class="nav-actions">
+      <view class="action-btn" bindtap="onRefresh">
+        <text class="refresh-icon">↻</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 基准币种选择 -->
+  <view class="base-section">
+    <view class="base-card" bindtap="openBasePicker">
+      <view class="base-coin-info">
+        <view class="base-coin-icon" style="background-color: {{FLAG_COLORS[baseCurrency] || '#888'}}">
+          <text class="base-coin-icon-text">{{baseCurrency.charAt(0)}}</text>
+        </view>
+        <view class="base-coin-details">
+          <text class="base-coin-symbol">{{baseCurrency}}</text>
+          <text class="base-coin-name">{{baseName}}</text>
+        </view>
+      </view>
+      <text class="base-arrow">▶</text>
+    </view>
+  </view>
+
+  <!-- 换算金额输入 -->
+  <view class="amount-section">
+    <view class="amount-card">
+      <text class="amount-label">换算金额 ({{baseCurrency}})</text>
+      <input class="amount-input" type="digit" placeholder="请输入金额" value="{{baseAmount}}" bindinput="onBaseAmountInput" />
+    </view>
+  </view>
+
+  <!-- 模式切换 -->
+  <view class="mode-section">
+    <view class="mode-toggle">
+      <view class="mode-btn {{currencyMode === 'usdt' ? 'active' : ''}}" bindtap="switchMode" data-mode="usdt">USDT</view>
+      <view class="mode-btn {{currencyMode === 'cny' ? 'active' : ''}}" bindtap="switchMode" data-mode="cny">CNY</view>
+    </view>
+  </view>
+
+  <!-- 换算结果列表（每行可编辑） -->
+  <view class="result-section">
+    <view class="section-header">
+      <text class="section-title">换算结果</text>
+      <text class="section-count">{{editableCoins.length}} 种货币</text>
+    </view>
+    <scroll-view class="result-scroll" scroll-y>
+      <view class="result-item" wx:for="{{editableCoins}}" wx:key="symbol">
+        <view class="result-item-left">
+          <view class="result-coin-flag" style="background-color: {{item.flagColor}}">
+            <text>{{item.symbol.charAt(0)}}</text>
+          </view>
+          <view class="result-coin-info">
+            <text class="result-coin-symbol">{{item.symbol}}</text>
+            <text class="result-coin-name">{{item.name}}</text>
+          </view>
+        </view>
+        <view class="result-item-right">
+          <input
+            class="result-coin-input"
+            type="digit"
+            value="{{item.editValue}}"
+            bindinput="onRowInput" bindblur="onRowBlur"
+            data-index="{{index}}"
+            placeholder="0.00" cursor-spacing="80" confirm-type="none"
+          />
+          <text class="result-coin-rate">1 {{baseCurrency}} = {{item.rate}} {{item.symbol}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="empty-state" wx:if="{{editableCoins.length === 0}}">
+      <text class="empty-text">暂无换算结果，请添加目标币种</text>
+      <view class="add-target-btn" bindtap="openSettings">+ 添加目标币种</view>
+    </view>
+  </view>
+
+  <!-- 设置面板 -->
+  <view class="settings-section">
+    <view class="settings-card" bindtap="openSettings">
+      <text class="settings-title">⚙️ 目标币种设置</text>
+      <text class="settings-desc">已选 {{selectedTargets.length}} 个币种</text>
+      <text class="settings-arrow">▶</text>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer-info">
+    <text class="footer-text">数据来源: Gate.io</text>
+    <text class="update-time">更新于 {{lastUpdated || '加载中..'}}</text>
+  </view>
+
+  <!-- 基准币种选择弹窗 -->
+  <view class="modal-overlay" wx:if="{{showBasePicker}}" bindtap="closeBasePicker">\n  <view class="modal-mask" bindtap="closeBasePicker"></view>
+    <view class="modal-container" >
+      <view class="modal-header">
+        <text class="modal-title">选择基准币种</text>
+        <view class="modal-close-btn" bindtap="closeBasePicker">✕</view>
+      </view>
+      <view class="modal-search">
+        <input class="modal-search-input" placeholder="搜索币种..." value="{{baseSearchKey}}" bindinput="onBaseSearch" bindconfirm="onBaseSearchConfirm" />
+      </view>
+      <scroll-view class="modal-list" scroll-y>
+        <view class="modal-coin-item" wx:for="{{filteredBaseCoins}}" wx:key="symbol" bindtap="selectBaseCoin" data-symbol="{{item.symbol}}">
+          <view class="modal-coin-left">
+            <view class="modal-coin-flag" style="background-color: {{FLAG_COLORS[item.symbol] || '#888'}}">
+              <text>{{item.symbol.charAt(0)}}</text>
+            </view>
+            <view class="modal-coin-info">
+              <text class="modal-coin-symbol">{{item.symbol}}</text>
+              <text class="modal-coin-name">{{item.name}}</text>
+            </view>
+          </view>
+          <text class="modal-coin-price">{{item.priceDisplay}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 目标币种设置弹窗 -->
+  <view class="modal-overlay" wx:if="{{showSettings}}" bindtap="closeSettings">\n  <view class="modal-mask" bindtap="closeSettings"></view>
+    <view class="modal-container" >
+      <view class="modal-header">
+        <text class="modal-title">目标币种设置</text>
+        <view class="modal-close-btn" bindtap="closeSettings">✕</view>
+      </view>
+      <view class="modal-actions">
+        <view class="modal-btn primary" bindtap="selectAllTargets">全选</view>
+        <view class="modal-btn" bindtap="clearTargets">清空</view>
+      </view>
+      <view class="coin-checklist">
+        <view class="check-item" wx:for="{{allTargetCoins}}" wx:key="*this" bindtap="toggleTarget" data-coin="{{item}}">
+          <view class="check-box {{selectedTargets.includes(item) ? 'checked' : ''}}">
+            <text wx:if="{{selectedTargets.includes(item)}}">✓</text>
+          </view>
+          <text class="check-label">{{item}}</text>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-confirm-btn" bindtap="closeSettings">确定</view>
+      </view>
+    </view>
+  </view>
+</view>

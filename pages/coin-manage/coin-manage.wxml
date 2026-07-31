@@ -1,0 +1,75 @@
+<view class="page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onBack">
+      <text class="back-icon">◀</text>
+      <text class="back-text">返回</text>
+    </view>
+    <text class="nav-title">币种管理</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索币种，如 BTC、ETH..." value="{{searchKey}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" />
+      <text class="search-clear" wx:if="{{searchKey}}" bindtap="clearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 已选币种 -->
+  <view class="section" wx:if="{{selectedCoins.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">已选币种</text>
+      <text class="section-count">{{selectedCoins.length}}/{{maxCount}}</text>
+    </view>
+    <view class="coin-item" wx:for="{{selectedCoins}}" wx:key="symbol" bindtap="onToggleCoin" data-symbol="{{item.symbol}}">
+      <view class="coin-left">
+        <view class="coin-icon" style="background-color: {{item.color}}">
+          <text>{{item.symbol.charAt(0)}}</text>
+        </view>
+        <text class="coin-symbol">{{item.symbol}}</text>
+        <text class="coin-name">{{item.name}}</text>
+      </view>
+      <view class="coin-check" wx:if="{{item.default}}">
+        <text class="default-tag">默认</text>
+      </view>
+      <view class="coin-check" wx:else>
+        <text class="check-icon">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未选币种 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">未选币种</text>
+    </view>
+    <view class="coin-item" wx:for="{{unselectedCoins}}" wx:key="symbol" bindtap="onToggleCoin" data-symbol="{{item.symbol}}">
+      <view class="coin-left">
+        <view class="coin-icon" style="background-color: {{item.color}}">
+          <text>{{item.symbol.charAt(0)}}</text>
+        </view>
+        <text class="coin-symbol">{{item.symbol}}</text>
+        <text class="coin-name">{{item.name}}</text>
+      </view>
+      <view class="coin-uncheck">
+        <text class="uncheck-icon">○</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{allCoins.length === 0}}">
+    <text class="empty-text">暂无币种数据</text>
+  </view>
+
+  <!-- 底部保存栏 -->
+  <view class="bottom-bar">
+    <text class="save-hint">已选 {{selectedCoins.length}}/{{maxCount}} 币种</text>
+    <view class="save-btn {{canSave ? '' : 'disabled'}}" bindtap="onSave">
+      <text>保存</text>
+    </view>
+  </view>
+</view>

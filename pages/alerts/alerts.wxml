@@ -1,0 +1,133 @@
+<view class="page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <text class="nav-title">汇率提醒</text>
+  </view>
+
+  <!-- 我的提醒列表 -->
+  <view class="my-alerts-section" wx:if="{{myAlerts.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">我的提醒</text>
+      <view class="add-alert-btn" bindtap="openAddAlert">+ 新增提醒</view>
+    </view>
+    <scroll-view class="alert-scroll" scroll-y>
+      <view class="alert-item" wx:for="{{myAlerts}}" wx:key="id">
+        <view class="alert-item-left">
+          <view class="alert-coin-pair">
+            <view class="alert-coin-flag" style="background-color: {{FLAG_COLORS[item.fromCoin] || '#888'}}">
+              <text>{{item.fromCoin.charAt(0)}}</text>
+            </view>
+            <view class="alert-coin-info">
+              <text class="alert-coin-symbol">{{item.fromCoin}}</text>
+              <text class="alert-coin-name">{{item.fromName}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="alert-item-right">
+          <text class="alert-target-price">目标价: {{item.targetPrice}} {{item.toCurrency}}</text>
+          <text class="alert-current-price">当前: {{item.currentPrice}} {{item.toCurrency}}</text>
+          <view class="alert-status {{item.triggered ? 'triggered' : 'active'}}">
+            {{item.triggered ? '已触发' : '监控中'}}
+          </view>
+        </view>
+        <view class="alert-actions">
+          <view class="alert-action-btn" bindtap="onDeleteAlert" data-id="{{item.id}}">删除</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-alerts" wx:if="{{myAlerts.length === 0}}">
+    <view class="empty-icon">🔔</view>
+    <text class="empty-title">暂无汇率提醒</text>
+    <text class="empty-desc">点击下方热门币种，快速创建汇率提醒</text>
+  </view>
+
+  <!-- 热门币种推荐 -->
+  <view class="popular-section">
+    <view class="section-header">
+      <text class="section-title">热门币种</text>
+      <text class="section-hint">点击快速创建提醒</text>
+    </view>
+    <view class="popular-grid">
+      <view class="popular-item" wx:for="{{popularCoins}}" wx:key="symbol" bindtap="quickAddAlert" data-coin="{{item.symbol}}" data-name="{{item.name}}">
+        <view class="popular-flag" style="background-color: {{FLAG_COLORS[item.symbol] || '#888'}}">
+          <text>{{item.symbol.charAt(0)}}</text>
+        </view>
+        <text class="popular-symbol">{{item.symbol}}</text>
+        <text class="popular-name">{{item.name}}</text>
+        <text class="popular-price">{{item.priceDisplay}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer-info">
+    <text class="footer-text">提醒仅在打开页面时检测，建议开启订阅消息以获得及时通知</text>
+  </view>
+
+  <!-- 新增提醒弹窗 -->
+  <view class="modal-overlay" wx:if="{{showAddAlert}}" bindtap="closeAddAlert">
+    <view class="modal-container modal-bottom" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">新增汇率提醒</text>
+        <view class="modal-close-btn" bindtap="closeAddAlert">✕</view>
+      </view>
+      <view class="alert-form">
+        <view class="form-group">
+          <text class="form-label">币种</text>
+          <view class="form-select" bindtap="openCoinPicker">
+            <text class="form-select-value">{{selectedCoin || '请选择币种'}}</text>
+            <text class="form-select-arrow">▼</text>
+          </view>
+        </view>
+        <view class="form-group">
+          <text class="form-label">目标价格 (USDT)</text>
+          <input class="form-input" type="digit" placeholder="输入目标价格" value="{{targetPrice}}" bindinput="onTargetPriceInput" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">提醒方向</text>
+          <view class="direction-toggle">
+            <view class="direction-btn {{alertDirection === 'above' ? 'active' : ''}}" bindtap="setDirection" data-dir="above">
+              上涨至
+            </view>
+            <view class="direction-btn {{alertDirection === 'below' ? 'active' : ''}}" bindtap="setDirection" data-dir="below">
+              下跌至
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-confirm-btn" bindtap="confirmAddAlert">创建提醒</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 币种选择弹窗 -->
+  <view class="modal-overlay" wx:if="{{showCoinPicker}}" bindtap="closeCoinPicker">
+    <view class="modal-container" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">选择币种</text>
+        <view class="modal-close-btn" bindtap="closeCoinPicker">✕</view>
+      </view>
+      <view class="modal-search">
+        <input class="modal-search-input" placeholder="搜索币种..." value="{{coinSearchKey}}" bindinput="onCoinSearch" bindconfirm="onCoinSearchConfirm" />
+      </view>
+      <scroll-view class="modal-list" scroll-y>
+        <view class="modal-coin-item" wx:for="{{filteredCoins}}" wx:key="symbol" bindtap="selectCoin" data-symbol="{{item.symbol}}" data-name="{{item.name}}">
+          <view class="modal-coin-left">
+            <view class="modal-coin-flag" style="background-color: {{FLAG_COLORS[item.symbol] || '#888'}}">
+              <text>{{item.symbol.charAt(0)}}</text>
+            </view>
+            <view class="modal-coin-info">
+              <text class="modal-coin-symbol">{{item.symbol}}</text>
+              <text class="modal-coin-name">{{item.name}}</text>
+            </view>
+          </view>
+          <text class="modal-coin-price">{{item.priceDisplay}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

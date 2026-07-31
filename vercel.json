@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "crypto-backend/server.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "crypto-backend/server.js" }
+  ]
+}

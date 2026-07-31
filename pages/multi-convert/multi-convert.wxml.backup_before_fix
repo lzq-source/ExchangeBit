@@ -1,0 +1,125 @@
+<view class="page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <text class="nav-title">多币种换算</text>
+    <view class="nav-actions">
+      <view class="manage-btn" bindtap="onManageCoins">
+        <text class="manage-icon">⚙</text>
+        <text class="manage-text">币种管理</text>
+      </view>
+
+      <view
+        class="mode-switch"
+        bindtap="onModeChange"
+        data-mode="{{mode === 'usdt' ? 'cny' : 'usdt'}}"
+      >
+        <text class="mode-text {{mode === 'usdt' ? 'active' : ''}}">USDT</text>
+        <text class="mode-divider">/</text>
+        <text class="mode-text {{mode === 'cny' ? 'active' : ''}}">CNY</text>
+      </view>
+
+      <view class="action-btn" bindtap="onRefresh">
+        <text class="refresh-icon">↻</text>
+      </view>
+
+      <view class="action-btn" bindtap="onClearAll" title="清空全部">
+        <text class="clear-all-icon">×</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载指示条 -->
+  <view class="loading-bar" wx:if="{{isLoading}}">
+    <text class="loading-text">正在获取最新汇率...</text>
+  </view>
+
+  <!-- 加载指示条 -->
+  <view class="loading-bar" wx:if="{{isLoading}}">
+    <text class="loading-text">正在获取最新汇率...</text>
+  </view>
+
+  <!-- 加载指示条 -->
+  <view class="loading-bar" wx:if="{{isLoading}}">
+    <text class="loading-text">正在获取最新汇率...</text>
+  </view>
+
+  <!-- 加载指示条 -->
+  <view class="loading-bar" wx:if="{{isLoading}}">
+    <text class="loading-text">正在获取最新汇率...</text>
+  </view>
+
+  <!-- 币种列表 -->
+  <view id="list-container" class="coin-list">
+    <view
+      class="coin-row {{index === activeRowIndex ? 'active' : ''}}"
+      wx:for="{{rows}}"
+      wx:key="symbol"
+      bindtap="onRowTap"
+      data-index="{{index}}"
+    >
+      <view class="coin-left">
+        <view class="coin-icon" style="background-color: {{item.color}}">
+          <text>{{item.symbol.substring(0, 2)}}</text>
+        </view>
+        <view class="coin-info">
+          <text class="coin-symbol">{{item.symbol}}</text>
+          <text class="coin-name">{{item.name}}</text>
+        </view>
+      </view>
+
+      <view class="coin-right">
+        <text class="coin-value">
+          {{activeRowIndex === index
+            ? (tempInput !== '' && tempInput !== undefined
+              ? tempInput
+              : (item.value !== undefined && item.value !== '' ? item.value : ''))
+            : (item.value !== undefined && item.value !== '' ? item.value : '')}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer-info">
+    <text class="footer-text">数据来源: Gate.io | 仅供参考，不构成投资建议</text>
+    <text class="update-time">更新于 {{lastUpdated || '加载中...'}}</text>
+  </view>
+
+  <!-- 自定义数字键盘 -->
+  <view
+    class="keyboard-overlay"
+    hidden="{{!keyboardVisible}}"
+    catchtap="onKeyboardCancel"
+  >
+    <view class="keyboard-panel" catchtap="stopPropagation">
+      <view class="keyboard-dismiss-area" bindtap="onKeyboardDismiss">
+        <text class="dismiss-arrow">▼</text>
+      </view>
+
+      <view class="keyboard-grid">
+        <!-- 第1行 -->
+        <view class="kb-btn kb-num" bindtap="onKeyboardNum" data-num="1"><text>1</text></view>
+        <view class="kb-btn kb-num" bindtap="onKeyboardNum" data-num="2"><text>2</text></view>
+        <view class="kb-btn kb-num" bindtap="onKeyboardNum" data-num="3"><text>3</text></view>
+        <view class="kb-btn kb-delete" bindlongpress="onKeyboardLongDelete" bindtap="onKeyboardDelete"><text>⌫</text></view>
+
+        <!-- 第2行 -->
+        <view class="kb-btn kb-num" bindtap="onKeyboardNum" data-num="4"><text>4</text></view>
+        <view class="kb-btn kb-num" bindtap="onKeyboardNum" data-num="5"><text>5</text></view>
+        <view class="kb-btn kb-num" bindtap="onKeyboardNum" data-num="6"><text>6</text></view>
+        <view class="kb-btn kb-clear-big" bindlongpress="onKeyboardLongDelete" bindtap="onKeyboardClear"><text>清空</text></view>
+
+        <!-- 第3行 -->
+        <view class="kb-btn kb-num" bindtap="onKeyboardNum" data-num="7"><text>7</text></view>
+        <view class="kb-btn kb-num" bindtap="onKeyboardNum" data-num="8"><text>8</text></view>
+        <view class="kb-btn kb-num" bindtap="onKeyboardNum" data-num="9"><text>9</text></view>
+        <view class="kb-clear-spacer"></view>
+
+        <!-- 第4行 -->
+        <view class="kb-btn kb-zero" bindtap="onKeyboardNum" data-num="0"><text>0</text></view>
+        <view class="kb-btn kb-dot-row4" bindtap="onKeyboardNum" data-num="."><text>.</text></view>
+        <view class="kb-btn kb-confirm" bindtap="onKeyboardConfirm"><text>确定</text></view>
+      </view>
+    </view>
+  </view>
+</view>

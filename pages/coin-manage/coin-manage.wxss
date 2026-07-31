@@ -1,0 +1,230 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding-bottom: 120rpx;
+}
+
+/* 顶部导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: #ffffff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.nav-back {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.back-icon {
+  font-size: 28rpx;
+  color: #1a73e8;
+}
+
+.back-text {
+  font-size: 28rpx;
+  color: #1a73e8;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.nav-placeholder {
+  width: 120rpx;
+}
+
+/* 搜索栏 */
+.search-section {
+  padding: 24rpx 32rpx 16rpx;
+  background: #ffffff;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f5f6f8;
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  gap: 12rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  color: #848e9c;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1a1a1a;
+}
+
+.search-clear {
+  font-size: 28rpx;
+  color: #848e9c;
+  padding: 8rpx;
+}
+
+/* 区块 */
+.section {
+  background: #ffffff;
+  margin: 16rpx 24rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid #f5f6f8;
+}
+
+.section-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #848e9c;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: #848e9c;
+}
+
+/* 币种项 */
+.coin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f5f6f8;
+}
+
+.coin-item:last-child {
+  border-bottom: none;
+}
+
+.coin-item:active {
+  background: #f9f9fb;
+}
+
+.coin-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.coin-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.coin-icon text {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.coin-symbol {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.coin-name {
+  font-size: 22rpx;
+  color: #848e9c;
+  margin-left: 8rpx;
+}
+
+/* 已选状态 */
+.coin-check {
+  flex-shrink: 0;
+}
+
+.default-tag {
+  font-size: 22rpx;
+  color: #1a73e8;
+  background: #e8f0fe;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.check-icon {
+  font-size: 36rpx;
+  color: #1a73e8;
+  font-weight: 700;
+}
+
+/* 未选状态 */
+.coin-uncheck {
+  flex-shrink: 0;
+}
+
+.uncheck-icon {
+  font-size: 36rpx;
+  color: #c0c4cc;
+}
+
+/* 空状态 */
+.empty-state {
+  padding: 80rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #848e9c;
+}
+
+/* 底部保存栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.save-hint {
+  font-size: 26rpx;
+  color: #848e9c;
+}
+
+.save-btn {
+  background: #1a73e8;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  padding: 16rpx 64rpx;
+  border-radius: 12rpx;
+}
+
+.save-btn.disabled {
+  background: #c0c4cc;
+}
+
+.save-btn:active:not(.disabled) {
+  background: #1557b0;
+}

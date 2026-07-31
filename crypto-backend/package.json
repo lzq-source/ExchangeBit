@@ -1,0 +1,13 @@
+{
+  "name": "crypto-price-proxy",
+  "version": "1.0.0",
+  "description": "加密货币汇率中转服务",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0"
+  }
+}
