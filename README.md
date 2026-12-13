@@ -1,4 +1,4 @@
----
+﻿---
 name: "ExchangeBit"
 description: "微信小程序 · 实时加密货币行情 · 多币种换算 · 价格提醒"
 tags: [wechat-mini-program, crypto, exchange-rate, nodejs]
@@ -74,11 +74,7 @@ npm start
 
 ### 2. 运行小程序
 
-使用 **微信开发者工具** 打开项目目录：
-
-```
-E:\xiaochengxu\ExchangeBit
-```
+使用 **微信开发者工具** 打开项目根目录即可。
 
 ### 3. 部署到云端
 
@@ -90,9 +86,5 @@ E:\xiaochengxu\ExchangeBit
 
 | 接口 | 方法 | 说明 |
 |------|------|------|
-| `/api/crypto/prices` | GET | 获取全部币种价格列表 |
-| `/api/crypto/convert` | POST | 货币换算计算 |
-| `/api/crypto/chart` | GET | K线数据 |
-
----
-
+| `/api/prices` | GET | 获取全部币种价格列表 |
+| `/health` | GET | 健康检查 |

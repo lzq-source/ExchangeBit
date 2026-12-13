@@ -1,8 +1,12 @@
 node_modules/
 uploads/
 *.bak
+*.orig
 *.backup*
 *.log
+_fix*.py
+_validate*.ps1
+project.private.config.json
 .env
 .env.local
 .DS_Store
